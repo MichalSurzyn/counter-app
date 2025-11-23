@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Licznik Kliknięć</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-top: 100px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+      .container {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 50px;
+        border-radius: 20px;
+        display: inline-block;
+      }
+      button {
+        padding: 20px 40px;
+        font-size: 24px;
+        cursor: pointer;
+        background: #4caf50;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        margin: 20px;
+      }
+      button:hover {
+        background: #45a049;
+      }
+      #counter {
+        font-size: 72px;
+        font-weight: bold;
+        margin: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🎯 Licznik Kliknięć</h1>
+      <div id="counter">0</div>
+      <button onclick="incrementCounter()">KLIKNIJ MNIE!</button>
+      <button onclick="resetCounter()">RESETUJ</button>
+    </div>
+
+    <script>
+      // Pobierz aktualną wartość przy załadowaniu
+      async function loadCounter() {
+        try {
+          const response = await fetch("/api/counter");
+          const data = await response.json();
+          document.getElementById("counter").textContent = data.count;
+        } catch (error) {
+          console.error("Błąd:", error);
+          document.getElementById("counter").textContent = "ERROR";
+        }
+      }
+
+      // Zwiększ licznik
+      async function incrementCounter() {
+        try {
+          const response = await fetch("/api/increment", { method: "POST" });
+          const data = await response.json();
+          document.getElementById("counter").textContent = data.count;
+        } catch (error) {
+          console.error("Błąd:", error);
+        }
+      }
+
+      // Resetuj licznik
+      async function resetCounter() {
+        try {
+          const response = await fetch("/api/reset", { method: "POST" });
+          const data = await response.json();
+          document.getElementById("counter").textContent = data.count;
+        } catch (error) {
+          console.error("Błąd:", error);
+        }
+      }
+
+      // Załaduj przy starcie
+      loadCounter();
+    </script>
+  </body>
+</html>
